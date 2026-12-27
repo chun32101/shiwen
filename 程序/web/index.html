@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>拾文 · 公众号历史文章</title>
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="style.css?v=2.5.0"><script src="app.js?v=2.5.0" defer></script><script src="archive.js?v=2.5.0" defer></script>
+<link rel="stylesheet" href="desk.css?v=2.5.0"><script src="desk.js?v=2.5.0" defer></script><script src="word.js?v=2.5.0" defer></script>
+</head>
+<body>
+<header><div class="wrap top">
+ <button class="logo" data-go="channel" title="回到首页"><img alt="" src="mark.svg">拾文</button>
+ <nav>
+  <button data-go="channel" class="active"><i data-icon="time"></i>公众号历史</button>
+  <button data-go="net"><i data-icon="search"></i>关键词搜索</button>
+  <button data-go="lib"><i data-icon="library"></i>本地文库<span id="libSize"></span></button>
+  <button data-go="fav"><i data-icon="book"></i>我的收藏</button>
+ </nav>
+ <div class="topRight"><button class="status" id="status" title="服务状态与使用说明"><b></b>v2.5 · 本地运行</button><button id="imp" class="line"><i data-icon="upload"></i>导入数据</button><button class="ic" id="help" aria-label="使用帮助与快捷键" title="使用帮助与快捷键"><i data-icon="help"></i></button></div>
+</div></header>
+<main class="wrap">
+ <section class="hero">
+  <svg class="art" viewBox="0 0 620 244" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+   <defs>
+    <linearGradient id="wind" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#83ceb5" stop-opacity="0"/><stop offset="1" stop-color="#77bca6" stop-opacity=".62"/></linearGradient>
+    <linearGradient id="wing" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#37bf9d"/><stop offset="1" stop-color="#058467"/></linearGradient>
+   </defs>
+   <g fill="none" stroke="url(#wind)" stroke-width=".85" id="waves"></g>
+   <circle cx="519" cy="61" r="33" fill="#fcd595" opacity=".84"/>
+   <path d="M115 184 Q 290 109, 317 158 C 343 201, 262 200, 281 160 Q 296 127, 417 112" fill="none" stroke="#5aab92" stroke-dasharray="5 6" stroke-linecap="round" stroke-width="1.6"/>
+   <g transform="translate(355 56) rotate(-7 75 40)">
+    <path d="M6 30L169 2 85 57z" fill="#fff" stroke="#a8ddc9"/>
+    <path d="M56 46L169 2 74 63 70 98z" fill="#066951"/>
+    <path d="M70 98L76 55 169 2z" fill="#36a689"/>
+    <path d="M75 55L169 2 120 97z" fill="url(#wing)"/>
+    <path d="M75 55L169 2 122 91z" fill="#20ac88"/>
+    <path d="M6 30L169 2 56 46z" fill="#91dec2"/>
+   </g>
+   <path fill="#7bb9a4" d="M338 75l2 7 7 2-7 2-2 7-2-7-7-2 7-2zM541 141l1.4 5 5 1.4-5 1.4-1.4 5-1.4-5-5-1.4 5-1.4z"/>
+  </svg>
+  <div class="heroContent">
+   <h1 id="heading">公众号历史文章</h1>
+   <form id="search" autocomplete="off">
+    <i data-icon="search"></i><input id="term" maxlength="300" aria-label="公众号名称" placeholder="输入公众号名称，例如 政驱动">
+    <button type="button" class="ic" id="erase" aria-label="清空" hidden><i data-icon="x"></i></button>
+    <button class="primary" id="submit"><span id="goName">查找公众号</span><i data-icon="arrow"></i></button>
+   </form>
+   <div class="quick" id="quick"></div>
+  </div>
+ </section>
+ <section class="results" id="results">
+  <div class="heading">
+   <div class="headline"><h2 id="title">公开热榜</h2><span id="sub"></span></div>
+   <div class="actions">
+    <button id="chartButton" class="line" aria-controls="chartPanel" hidden></button><button class="line" id="refresh"><i data-icon="sync"></i><span>刷新榜单</span></button>
+    <button id="moreImport" class="line" hidden><i data-icon="upload"></i>补充阅读量</button>
+    <button id="wordBatch" class="line" title="下载微信原文或转换已保存的网页"><i data-icon="download"></i>批量下载</button>
+    <div class="pop">
+     <button id="export" disabled class="primary"><i data-icon="download"></i><span>导出</span><i data-icon="down"></i></button>
+     <div id="menu" hidden><small id="scope"></small><button data-fmt="xlsx">Excel 工作簿 <small>.xlsx</small></button><button data-fmt="csv">CSV 表格 <small>.csv</small></button><button data-fmt="json">JSON 数据 <small>.json</small></button>
+      <button data-fmt="html" title="不包含私人笔记、标签或阅读状态">离线网页 <small>.html</small></button>
+      <button id="copyList">复制标题与链接<i data-icon="copy"></i></button>
+      <button id="exportNotes">个人阅读笔记 <small>.md</small></button></div>
+    </div>
+   </div>
+  </div>
+  <div id="queueBar" hidden></div>
+  <div id="syncbar" hidden></div>
+  <button id="wordTask" hidden></button>
+  <section id="chartPanel" hidden>
+   <div id="kpiStrip" class="kpiStrip"></div>
+   <div class="chartBody">
+    <div class="trendBlock"><div class="chartTop"><strong>每月发文</strong><small>点击月份筛选 · 单位为篇</small></div><div id="monthScroll"></div></div>
+    <div class="topicBlock"><div class="chartTop"><strong>标题高频词</strong><small>按标题计数 · 点击筛选</small></div><div id="phraseBox"></div>
+     <div class="readingLine"><button id="reviewLater"></button><button id="doneCount"></button><small>点击快速筛选</small></div></div>
+   </div>
+  </section>
+  <div id="years" role="group" aria-label="按发布年份筛选" hidden></div>
+  <div class="notice" id="notice" hidden></div>
+  <div id="readHelp" class="notice" hidden>当前文章暂无阅读量，无法按热度区分。可导入表格，或点击“补充阅读量”。</div>
+  <div id="surface">
+   <div id="filters">
+    <label class="sel"><i data-icon="date"></i><select id="period" aria-label="发布日期"><option value="">全部时间</option><option value="1">今天</option><option value="7">近 7 天</option><option value="30">近 30 天</option><option value="180">近半年</option><option value="custom">自定义日期</option></select><i data-icon="down"></i></label>
+    <label class="sel"><i data-icon="chart"></i><select id="minimum" aria-label="阅读量筛选"><option value="">全部阅读量</option><option value="0">有阅读量</option><option value="1000">1,000 及以上</option><option value="10000">1 万及以上</option><option value="50000">5 万及以上</option><option value="100000">10 万及以上</option><option value="-1">阅读量未知</option></select><i data-icon="down"></i></label>
+    <label class="account"><i data-icon="search"></i><input id="author" title="号内搜索可用空格组合条件，用逗号分隔多组。快捷键 /" type="search" placeholder="筛选公众号" aria-label="筛选公众号"></label>
+    <label class="sel" id="stateWrap"><i data-icon="book"></i><select id="readFilter" aria-label="阅读进度筛选">
+     <option value="">全部状态</option><option value="new" id="newOpt">本轮新增</option><option value="later">待读</option><option value="read">已读</option><option value="unread">未读</option><option value="star">已收藏</option><option value="note">有笔记</option><option value="missing">待补链接</option></select><i data-icon="down"></i></label>
+    <label class="sel" id="tagWrap" hidden><i data-icon="edit"></i><select id="tagFilter" aria-label="按标签筛选"><option value="">全部标签</option></select><i data-icon="down"></i></label>
+    <button id="reset" class="link" hidden>重置筛选</button>
+    <label class="sel sorter"><i data-icon="sort"></i><select id="sort" aria-label="排序方式"><option value="rank">默认顺序</option><option value="reads">阅读量从高到低</option><option value="readsAsc">阅读量从低到高</option><option value="day">最新发布</option><option value="dayAsc">最早发布</option><option value="likes">点赞最多</option><option value="likesAsc">点赞最少</option><option value="wows">在看最多</option><option value="comments">评论最多</option><option value="shares">分享最多</option></select><i data-icon="down"></i></label>
+    <div id="range" hidden><input type="date" id="from" aria-label="起始日期"> 至 <input type="date" id="to" aria-label="结束日期"></div>
+   </div>
+   <div id="activeChips" hidden></div>
+   <div class="tableBox">
+    <table id="table"><thead><tr>
+     <th><input type="checkbox" id="pickPage" aria-label="选择本页"></th><th>序号</th><th>文章标题</th><th>公众号</th>
+     <th><button data-sort="day">发布日期<i data-icon="dual"></i></button></th>
+     <th><button data-sort="reads">阅读量<i data-icon="dual"></i></button></th>
+     <th><button data-sort="likes">点赞<i data-icon="dual"></i></button></th><th>操作</th>
+    </tr></thead><tbody id="list"></tbody></table>
+   </div>
+   <div id="empty" class="empty" hidden></div>
+   <div class="pager"><div id="count"></div><div class="pages"><select id="size" aria-label="每页条数"><option value="20">20 条 / 页</option><option value="50">50 条 / 页</option><option value="100">100 条 / 页</option></select><button class="ic" id="prev" aria-label="上一页"><i data-icon="left"></i></button><span id="pageNo" hidden></span><input type="number" min="1" id="pageJump" aria-label="跳转到页" value="1"><span id="pageTotal"></span><button class="ic" id="next" aria-label="下一页"><i data-icon="right"></i></button></div></div>
+  </div>
+  <div id="foot"></div>
+ </section>
+</main>
+<aside id="organizeBar" hidden aria-label="整理所选文章">
+ <b id="pickedCount"></b><button id="pickAllBtn"></button><span></span><button data-batch-state="later">加入待读</button><button data-batch-state="read">标为已读</button><button data-batch-state="unread">标为未读</button>
+ <button id="pickTags"><i data-icon="edit"></i>加标签</button><button id="pickCopy">复制清单</button><button id="pickWord">下载 Word</button><button id="pickExport">导出 Excel</button><button id="pickDelete" class="barDanger" title="从本机文库删除所选记录"><i data-icon="trash"></i>删除</button>
+ <button id="releaseSelection" aria-label="取消全部勾选" title="取消选择（Esc）"><i data-icon="x"></i></button>
+</aside>
+<div id="undoBox" role="status" hidden><span id="undoMsg"></span><button id="rollback">撤销</button><button id="dismissUndo" aria-label="隐藏消息"><i data-icon="x"></i></button></div>
+<dialog id="modal"><div class="dialogTop"><h2 id="dialogTitle"></h2><button class="ic" id="close" aria-label="关闭"><i data-icon="x"></i></button></div><div id="content"></div><div id="bottom"></div></dialog>
+<div role="status" id="toast" hidden></div>
+</body>
+</html>

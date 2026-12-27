@@ -1,0 +1,21 @@
+﻿拾文 2.4.0 · Windows x64 构建
+  开发机需要 Python 3.12、PowerShell 7、.NET Framework 4.x 和 Windows 10/11 x64。
+  源码 ZIP 解压后，将“拾文-公众号历史文章”重命名为 outputs，并将其中的“构建”目录移到同级的 work\packaging。
+  所有命令均在含 outputs 和 work 的父目录执行。安装包用户不需要执行这里的步骤。
+
+  1. 下载 https://www.python.org/ftp/python/3.13.17/python-3.13.17-embed-amd64.zip 到 work。
+  2. 下载 https://sourceforge.net/projects/nsis/files/NSIS%203/3.13/nsis-3.13.zip/download 到 work，
+     解压到 work\nsis，让 makensis.exe 位于 work\nsis\nsis-3.13 中。脚本核对两份原始 ZIP 的 SHA-256。
+     源码包附带 WebView2 SDK 1.0.4402.50 的 .NET Framework 组件和 x64 加载器，许可在 程序/wordview。
+     在线阅读窗口还需已安装的 Microsoft Edge WebView2 Runtime。离线转换不需要此运行时。
+  3. 按锁定的版本和哈希值下载目标平台的 wheel（不要装入系统 Python）。
+     python -m pip download --only-binary=:all: --no-deps --require-hashes --python-version 3.13 --implementation cp --platform win_amd64 --abi cp313 --dest work/wheels -r work/packaging/wheels.lock
+  4. 使用 PowerShell 7 编译启动器并运行打包脚本。
+     Push-Location outputs/程序
+     try { & .\build.ps1 } finally { Pop-Location }
+     python -B -X utf8 work/packaging/package.py
+  5. 输出在 outputs。分享安装 EXE 或免安装 ZIP。使用 Get-FileHash 与 SHA256.txt 核对。勿分发工作目录。
+     安装版本号在 package.py 和 Launcher.cs 维护。发行新版本请同步更新版本号和说明。
+     安装路径为当前用户的 %LOCALAPPDATA%\Shiwen。测试解包时用 /S /NOINTEGRATION /D=测试目录绝对路径，
+     路径参数必须放在最后。该模式不写注册表和快捷方式，使用的应用文件与正常安装一致。
+     附带依赖的授权文件在 runtime/LICENSE.txt、runtime/vendor 下各 dist-info 目录及 程序/LICENSE-weread-omni.txt。

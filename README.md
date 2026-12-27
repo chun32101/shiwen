@@ -74,10 +74,12 @@
 
 到 [Releases](../../releases) 下载最新安装包（当前为 **v2.4.0**）：
 
-| 文件 | 说明 |
+| Release 附件 | 说明 |
 | --- | --- |
-| `拾文-2.4.0-Windows-x64-安装.exe` | 安装版，向导式安装到当前用户 `%LOCALAPPDATA%\Shiwen`，带桌面 / 开始菜单快捷方式 |
-| `拾文-2.4.0-Windows-x64-免安装.zip` | 免安装版，解压到可写目录后双击其中的 `拾文.exe` |
+| `Shiwen-2.4.0-Windows-x64-Setup.exe`（安装版，即 2.4.0 版本说明里的 `拾文-2.4.0-Windows-x64-安装.exe`） | 向导式安装到当前用户 `%LOCALAPPDATA%\Shiwen`，带桌面 / 开始菜单快捷方式 |
+| `Shiwen-2.4.0-Windows-x64-Portable.zip`（免安装版，即 `拾文-2.4.0-Windows-x64-免安装.zip`） | 解压到可写目录后双击其中的 `拾文.exe` |
+
+> GitHub Releases 的附件文件名只接受 ASCII 字符，中文名会被过滤，所以 Releases 上使用上面的英文文件名；内容与 2.4.0 版本说明中的安装包完全一致，SHA-256 见 [CHANGELOG.md](CHANGELOG.md)。
 
 - 系统要求：**Windows 10 / 11 x64**（在线阅读窗口需要已安装的 Microsoft Edge WebView2 Runtime，Windows 11 通常自带）；
 - 安装包**自带 Python 运行环境与依赖**，无需另装 Python / Anaconda；

@@ -38,12 +38,12 @@
 
 ### 三、校验值（SHA-256）
 
-| 文件 | SHA-256 |
-| --- | --- |
-| `拾文-2.4.0-Windows-x64-安装.exe` | `aee2b2a98f3367857f5031e334cce6de0bddec076ffbcc958e9c593acf58db88` |
-| `拾文-2.4.0-Windows-x64-免安装.zip` | `3df8784d5fbafb80c21e2ec9cefc9b14ca5b834852aa4dc7251af1b8423e9393` |
+| Release 附件 | 本地原文件名 | SHA-256 |
+| --- | --- | --- |
+| `Shiwen-2.4.0-Windows-x64-Setup.exe` | 拾文-2.4.0-Windows-x64-安装.exe | `aee2b2a98f3367857f5031e334cce6de0bddec076ffbcc958e9c593acf58db88` |
+| `Shiwen-2.4.0-Windows-x64-Portable.zip` | 拾文-2.4.0-Windows-x64-免安装.zip | `3df8784d5fbafb80c21e2ec9cefc9b14ca5b834852aa4dc7251af1b8423e9393` |
 
-> 上表对应 GitHub Releases 中 v2.4.0 的两个附件；可在 PowerShell 用 `Get-FileHash` 核对。
+> 上表对应 GitHub Releases 中 v2.4.0 的两个附件（GitHub 附件文件名只接受 ASCII 字符，故使用英文名）；可在 PowerShell 用 `Get-FileHash` 核对。
 
 ### 四、使用提醒
 
